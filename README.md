@@ -48,3 +48,8 @@ aider --model openai/glm-5.3 --openai-api-base https://littleusedbox.com/v1 --op
 - [ollama](https://github.com/ollama/ollama)
 
 More docs: https://littleusedbox.com/docs/quickstart
+
+
+---
+
+*Last reviewed: 2026 — see [littleusedbox.com](https://littleusedbox.com) for live pricing.*
