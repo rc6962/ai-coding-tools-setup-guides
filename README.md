@@ -1,55 +1,81 @@
-# AI Coding Tools — Setup Guides
+# ai-coding-tools-setup-guides
 
-Most AI coding tools accept a custom **base URL** and **API key**. That means one OpenAI- or Anthropic-compatible gateway key can power all of them.
+A curated index of setup guides for 16 AI-powered coding agents and editors. Each guide walks you through wiring the tool to your own API endpoints so you control cost, routing, and provider selection.
 
-## Claude Code
+## Supported Tools
 
-```json
-// ~/.claude/settings.json
-{"env": {"ANTHROPIC_BASE_URL": "https://littleusedbox.com", "ANTHROPIC_AUTH_TOKEN": "sk-YOUR_KEY"}}
+| Tool | Type | Primary Setup File |
+|------|------|--------------------|
+| [Claude Code](./guides/claude-code.md) | CLI Agent | `.claude/settings.json` |
+| [Cursor](./guides/cursor.md) | IDE | `~/.cursor/mcp.json` |
+| [OpenCode](./guides/opencode.md) | CLI Agent | `opencode.json` |
+| [Cline](./guides/cline.md) | VS Code Extension | `cline_mcp_settings.json` |
+| [Roo Code](./guides/roo-code.md) | VS Code Extension | `.roo/settings.json` |
+| [Continue](./guides/continue.md) | IDE Extension | `~/.continue/config.json` |
+| [Windsurf](./guides/windsurf.md) | IDE | `windsurf.config.json` |
+| [Goose](./guides/goose.md) | CLI Agent | `goose.config.yaml` |
+| [Tabby](./guides/tabby.md) | Self-hosted Completion | `tabby.yaml` |
+| [Hermes Agent](./guides/hermes-agent.md) | CLI Agent | `.hermes/config.toml` |
+| [Aider](./guides/aider.md) | CLI Pair Programmer | `.aider.conf.yml` |
+| [Zed](./guides/zed.md) | Collaborative Editor | `settings.json` |
+| [Codex CLI](./guides/codex-cli.md) | OpenAI CLI | `~/.codex/config.toml` |
+| [Oh My Pi](./guides/oh-my-pi.md) | Raspberry Pi Agent | `oh-my-pi.conf` |
+| [CommandCode](./guides/commandcode.md) | Terminal Assistant | `commandcode.yaml` |
+| [VS Code (Native)](./guides/vscode-native.md) | IDE | `settings.json` |
+
+## API Endpoints
+
+All guides in this repository point to the following base URLs. Replace placeholder values with your own keys.
+
+### OpenAI-Compatible Endpoint
+
+```
+https://littleusedbox.com/v1
 ```
 
-Then run `claude` and pick a model with `/model`.
+Used for models routed through the OpenAI API surface (GPT-4o, o1, o3-mini, etc.).
 
-## Codex CLI
+### Anthropic Endpoint
 
-```bash
-export OPENAI_BASE_URL="https://littleusedbox.com/v1"
-export OPENAI_API_KEY="sk-YOUR_KEY"
-codex
+```
+https://littleusedbox.com
 ```
 
-## OpenCode
+Used for Claude models routed through the Anthropic API surface (Claude Sonnet, Opus, Haiku, etc.).
 
-```json
-// ~/.config/opencode/opencode.json
-{"provider": {"littleusedbox": {"npm": "@ai-sdk/openai-compatible",
-  "options": {"baseURL": "https://littleusedbox.com/v1", "apiKey": "sk-YOUR_KEY"}}}}
-```
+> **Note:** No proxy, relay, or middleware is involved — these are direct endpoint addresses. Configure each tool's base URL and API key independently.
 
-## Cline / Continue / Cursor / VS Code
+## Quick Start
 
-In settings choose **OpenAI Compatible** (or Anthropic), set the base URL to `https://littleusedbox.com/v1` (Anthropic: `https://littleusedbox.com`) and paste your key.
+1. Clone this repo:
 
-## Aider
+   ```bash
+   git clone https://github.com/<your-org>/ai-coding-tools-setup-guides.git
+   cd ai-coding-tools-setup-guides
+   ```
 
-```bash
-aider --model openai/glm-5.3 --openai-api-base https://littleusedbox.com/v1 --openai-api-key sk-YOUR_KEY
-```
+2. Open the guide for your tool in `guides/`.
 
-## Tool links
+3. Follow the configuration steps to set your API base URL and key.
 
-- [Claude Code docs](https://docs.anthropic.com/en/docs/claude-code)
-- [OpenCode](https://github.com/sst/opencode)
-- [Cline](https://github.com/cline/cline)
-- [Aider](https://github.com/Aider-AI/aider)
-- [Continue](https://github.com/continuedev/continue)
-- [Codex CLI](https://github.com/openai/codex)
-- [ollama](https://github.com/ollama/ollama)
+4. Verify the connection with a test prompt.
 
-More docs: https://littleusedbox.com/docs/quickstart
+## Documentation
 
+Full setup documentation, model routing tables, and troubleshooting:
 
----
+→ [https://littleusedbox.com/docs](https://littleusedbox.com/docs)
 
-*Last reviewed: 2026 — see [littleusedbox.com](https://littleusedbox.com) for live pricing.*
+## Community
+
+Join the Telegram group for support, model recommendations, and endpoint updates:
+
+→ [https://t.me/oneapiagent](https://t.me/oneapiagent)
+
+## Contributing
+
+Found a tool missing from the index or an error in a guide? Open an issue or submit a pull request. Each guide follows the template in `guides/TEMPLATE.md`.
+
+## License
+
+MIT
